@@ -1,5 +1,7 @@
 # Cop Number of Claw-Free Graphs with Forbidden Induced Paths
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25810821.svg)](https://doi.org/10.5281/zenodo.25810821)
+
 ## Authors
 
 - Arash Ahadi
