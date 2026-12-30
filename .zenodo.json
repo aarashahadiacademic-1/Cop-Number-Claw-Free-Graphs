@@ -1,0 +1,31 @@
+{
+  "title": "Cop Number of Claw-Free Graphs with Forbidden Induced Paths",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "A preliminary research note announcing improved upper bounds on the cop number of connected claw-free graphs with forbidden induced paths, together with supporting structural and pursuit-strategy lemmas. This version contains statements of results without proofs. Independent author verification is pending. A stronger bound relies on an external theorem reported by the AFTD project.",
+  "creators": [
+    {
+      "name": "Ahadi, Arash",
+      "affiliation": "Tehran Institute for Advanced Studies (TeIAS), Khatam University, Tehran, Iran",
+      "orcid": "0009-0008-6637-8790"
+    },
+    {
+      "name": "Alipour, Sharareh",
+      "affiliation": "Tehran Institute for Advanced Studies (TeIAS), Khatam University, Tehran, Iran"
+    }
+  ],
+  "keywords": [
+    "Cops and Robbers",
+    "Cop number",
+    "Claw-free graphs",
+    "Forbidden induced paths",
+    "Forbidden induced subgraphs",
+    "Pursuit-evasion games",
+    "Graph searching",
+    "Induced cycles",
+    "Graph theory",
+    "Combinatorics",
+    "Theoretical computer science"
+  ],
+  "access_right": "open"
+}
