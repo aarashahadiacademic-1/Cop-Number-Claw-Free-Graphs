@@ -1,8 +1,8 @@
 {
-  "title": "Cop Number of Claw-Free Graphs with Forbidden Induced Paths",
+  "title": "On the Cop Number of Graphs",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "A preliminary research note announcing improved upper bounds on the cop number of connected claw-free graphs with forbidden induced paths, together with supporting structural and pursuit-strategy lemmas. This version contains statements of results without proofs. A stronger bound relies on an external theorem reported by the AFTD project.",
+  "description": "An expanded preliminary research note on structural, extremal, and computational aspects of Cops and Robbers on graphs. This version includes cubic extremal graphs, a proposed improvement of the asymptotic lower-bound coefficient to 1.013 with verification pending, computational hardness at the cubic scale, improved upper bounds for claw-free graphs, and structural pursuit lemmas. Results are presented without full proofs.",
   "creators": [
     {
       "name": "Ahadi, Arash",
@@ -17,12 +17,19 @@
   "keywords": [
     "Cops and Robbers",
     "Cop number",
+    "Extremal graph theory",
+    "Cubic extremal graphs",
+    "Clique partition",
+    "Clique cover",
+    "Independence number",
+    "Computational complexity",
+    "NP-hardness",
+    "coNP-hardness",
     "Claw-free graphs",
     "Forbidden induced paths",
     "Forbidden induced subgraphs",
     "Pursuit-evasion games",
     "Graph searching",
-    "Induced cycles",
     "Graph theory",
     "Combinatorics",
     "Theoretical computer science"
