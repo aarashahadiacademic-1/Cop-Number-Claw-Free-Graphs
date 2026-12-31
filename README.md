@@ -1,4 +1,4 @@
-# Cop Number of Claw-Free Graphs with Forbidden Induced Paths
+# On the Cop Number of Graphs
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25810821.svg)](https://doi.org/10.5281/zenodo.25810821)
 
@@ -7,40 +7,36 @@
 - Arash Ahadi
 - Sharareh Alipour
 
+Tehran Institute for Advanced Studies (TeIAS), Khatam University, Tehran, Iran.
+
 ## Research Overview
 
-We study the cop number of connected claw-free graphs with forbidden induced paths in the classical game of Cops and Robbers.
+We study structural, extremal, and computational aspects of the classical game of Cops and Robbers on graphs.
 
-## Main Results
+## Research Directions and Results
 
-Let G be a connected (P_k, K_{1,3})-free graph, where k >= 5.
+- Cubic extremal graphs whose cop number, independence number, and clique-partition number coincide.
+- A proposed improvement of the asymptotic lower-bound coefficient to 1.013, with verification pending.
+- Computational hardness of determining the cop number at the cubic scale.
+- Improved upper bounds for claw-free graphs with forbidden induced paths.
+- Structural and pursuit-strategy lemmas involving longest induced cycles.
 
-The preliminary research note announces the following results:
+## Files
 
-- A structural upper bound on the cop number in terms of the length of a longest hole.
-- An improved general upper bound:
+- [Research note (PDF)](On_the_Cop_Number_of_Graphs.pdf)
+- [LaTeX source](On_the_Cop_Number_of_Graphs.tex)
 
-**c(G) ≤ (3k + 1)/7.**
+## Version History
 
-- A stronger consequence obtained by combining our structural result with an external theorem reported by the AFTD project:
+- **Version 2.0 — December 31, 2026:** Expanded research note, including cubic extremal graphs and computational hardness.
+- **Version 1.0 — December 30, 2026:** Initial announcement of results on claw-free graphs.
 
-**c(G) ≤ (3k + 3)/8.**
+## Research Status
 
-The note also includes supporting structural and pursuit-strategy lemmas.
+This is a preliminary research note containing statements of results without full proofs.
 
-## Research Files
+## Citation
 
-- [Research note (PDF)](Cop_Number_Claw_Free_Graphs_Results.pdf)
-- [LaTeX source](Cop_Number_Claw_Free_Graphs_Results.tex)
+Arash Ahadi and Sharareh Alipour, *On the Cop Number of Graphs*, 2026.
 
-## Publication Status
-
-Preliminary statement-only research note, dated December 30, 2026.
-
-Proofs are not included in this version. Independent author verification is pending.
-
-ChatGPT assisted with proof exploration, literature comparison, and preparation. The AFTD theorem is an external result.
-
-## Keywords
-
-Cops and Robbers, cop number, claw-free graphs, forbidden induced paths, forbidden induced subgraphs, pursuit-evasion games, graph searching, longest holes, graph theory, combinatorics, theoretical computer science.
+https://doi.org/10.5281/zenodo.25810821
