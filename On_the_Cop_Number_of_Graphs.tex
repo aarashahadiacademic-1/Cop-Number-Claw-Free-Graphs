@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{On the Cop Number of Graphs}
+\author{Arash Ahadi \and Sharareh Alipour}
+\date{December 30, 2026}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries On the Cop Number of Graphs\par}
+\vspace{0.3em}
+Arash Ahadi \qquad Sharareh Alipour\par
+December 30, 2026
+\end{center}
+\section{Problem Definition}
+In Cops and Robbers on a finite connected simple graph, the cops choose
+their initial vertices, followed by the robber. They alternate turns,
+starting with the cops; each piece may stay or move along an edge.
+All positions are visible. The cops win when a cop occupies the robber's
+vertex. The cop number $c(G)$ is the minimum number of cops that can
+guarantee capture \cite{aigner,bonato}.
+
+
+\section{Cubic Extremal Graphs}
+\noindent\textit{Added December 31, 2026.}
+
+For a connected graph $G$, let $c(G)$, $\alpha(G)$ and $\theta(G)$ denote
+its cop number, independence number and minimum clique-partition number,
+respectively. The standard inequalities
+\[
+ c(G)\le\alpha(G)\le\theta(G)
+\]
+motivate the extremal function
+\[
+ f(k)=\min\bigl\{|V(G)|:G\text{ connected},\ c(G)=\alpha(G)=\theta(G)=k\bigr\}.
+\]
+For this connected version of the question of Clow and Zaguia~\cite{clowzaguia},
+recent research notes~\cite{strictgap,cubicorder} report
+\[
+ \bigl(1.001+o(1)\bigr)k^3\le f(k)\le\bigl(16+o(1)\bigr)k^3
+ \qquad(k\to\infty),
+\]
+with independent review of the strict lower coefficient still pending.
+Our two research directions are the leading constant and the complexity
+of recognizing extremal candidates.
+
+\begin{theorem}[Proposed improved lower bound; verification pending]
+\label{thm:cubic-lower}
+The proposed stronger inequality is
+\[
+ \boxed{\liminf_{k\to\infty}\frac{f(k)}{k^3}\ge 1.013.}
+\]
+\end{theorem}
+\noindent\textit{Status.} The coefficient $1.013$ is a research target; its full proof has not
+been recovered and verified.
+
+
+
+\begin{theorem}[Computational hardness at the cubic scale]
+\label{thm:cubic-hard}
+For every fixed $\varepsilon>0$, deciding whether $c(G)=k$ is
+coNP-hard under polynomial-time many-one reductions for graphs satisfying
+\[
+ \alpha(G)=\theta(G)=k,\quad \operatorname{diam}(G)=2,\quad
+ \left|\frac{|V(G)|}{k^3}-4\right|<\varepsilon.
+\]
+Hardness persists even if a clique partition and an independent set of
+size $k$ are supplied; in particular, the order is $\Theta(k^3)$. On the same graph class, deciding $c(G)\le k-1$
+is NP-hard.
+\end{theorem}
+\noindent\textit{Status.} Proof in a working draft; independent review pending.
+
+\clearpage
+
+\section{Other Results}
+\small
+Write $P_k$ and $C_k$ for the path and cycle on $k$ vertices. A graph is
+$F$-free if it contains no induced copy of $F$. A hole is an induced
+cycle of length at least four; a claw is $K_{1,3}$.
+Write $N(X)$ for the vertices adjacent to at least one vertex of $X$ and
+$N[X]=X\cup N(X)$. For a vertex $v$, use $N(v)$ and $N[v]$.
+
+
+\subsection{Upper bounds for claw-free graphs}
+For connected $(P_k,K_{1,3})$-free graphs with $k\ge5$, Gupta et al.~\cite{gupta}
+give $c(G)\le\lceil(k-1)/2\rceil$, improving earlier bounds~\cite{clowmeger},
+and $c(G)\le\lceil k/3\rceil$ when a hole has length at least $k-1$.
+
+\noindent\textbf{Longest holes.} The next bound separates the cost of
+controlling a longest hole from that of pursuing the robber outside it.
+
+\begin{theorem}[Longest-hole bound]\label{main}
+Let $G$ be a connected $(P_k,K_{1,3})$-free graph with a longest hole
+of length $t$, where $k\ge5$. Then
+\[
+ c(G)\le\max\left\{\left\lceil\frac t3\right\rceil,
+                   \left\lfloor\frac t3\right\rfloor+
+                   \left\lceil\frac{k-t}{2}\right\rceil\right\}.
+\]
+\end{theorem}
+
+\noindent\textbf{Uniform bounds.} Combining long-hole and short-hole estimates removes the dependence on $t$.
+
+\begin{corollary}[Using Sivaraman~\cite{sivaraman}]\label{cor:ind}
+For every $k\ge5$, every connected $(P_k,K_{1,3})$-free graph satisfies
+\[
+ c(G)\le\frac{3k+1}{7} .
+\]
+\end{corollary}
+
+For shorter holes, the external AFTD theorem~\cite{aftd} reports that
+$r\ge2$ cops suffice if no hole has length at least $2r+3$. Together with
+Theorem~\ref{main}, this yields a further improvement.
+
+\begin{corollary}[Using the AFTD theorem]\label{cor:aftd}
+For every $k\ge5$, every connected $(P_k,K_{1,3})$-free graph satisfies
+\[
+ c(G)\le\frac{3k+3}{8} .
+\]
+\end{corollary}
+
+
+
+
+\subsection{Structural and pursuit lemmas}
+The hole-based approach has three structural ingredients:
+
+\noindent\textbf{1. Boundary geometry.} Attachment vertices form clique
+classes arranged around the hole.
+\begin{lemma}[Boundary structure]\label{boundary}
+Let $C=v_0v_1\cdots v_{t-1}v_0$ be a longest hole of a connected
+claw-free graph, and let $D$ be a component of $G-N[V(C)]$.
+Set $B=N(V(D))\setminus V(D)$.
+For indices modulo $t$, the sets
+\[
+ B_i=\{x\in B:N(x)\cap V(C)=\{v_i,v_{i+1}\}\}
+\]
+partition $B$. Each $B_i$ is a clique, consecutive sets cannot both
+be nonempty, and $B_i$ is complete to $B_{i+2}$.
+In particular, the union of the three sets corresponding to any
+three consecutive cycle edges is a clique.
+\end{lemma}
+
+\noindent\textbf{2. Confinement.} The cops restrict the robber to a single
+component, with a fixed guard on its boundary.
+
+\begin{lemma}[Confinement with a rooted guard]\label{contain}
+Let $C$ be a longest hole of length $t\ge4$ in a connected claw-free
+graph. With $q=\lfloor t/3\rfloor+1$ cops, the cops can either capture
+the robber or confine it indefinitely to a component $D$ of
+$G-N[V(C)]$, with one of the stationary guards on a vertex of
+$N(V(D))\setminus V(D)$.
+\end{lemma}
+
+\noindent\textbf{3. Rooted pursuit.} The remaining pursuit is controlled
+by the maximum number of vertices in an induced path from a stationary guard.
+
+\begin{lemma}[Stationary root; adapted from \cite{gupta}]\label{root}
+Let $H$ be a connected claw-free graph and $x\in V(H)$. If every
+induced path starting at $x$ has at most $s$ vertices, then
+$\lceil s/2\rceil$ cops initially at $x$ can capture the robber,
+while one designated cop remains at $x$ until the final capture.
+\end{lemma}
+
+\noindent\textit{Preliminary statement-only research note. Independent author
+verification is pending. \mbox{ChatGPT} assisted with proof exploration,
+literature comparison and preparation; the AFTD theorem is an external
+result.}
+
+\normalsize
+\begin{thebibliography}{9}
+\bibitem{aigner}
+M.\ Aigner and M.\ Fromme, A game of cops and robbers,
+\emph{Discrete Applied Mathematics} 8 (1984), 1--12.
+\bibitem{bonato}
+A.\ Bonato and R.\ J.\ Nowakowski,
+\emph{The Game of Cops and Robbers on Graphs}, AMS, 2011.
+\bibitem{clowmeger}
+A.\ Clow and E.\ Meger, Cops and Robbers on graphs with path constraints,
+\emph{Discrete Mathematics} 350 (2027), 115392.
+\href{https://doi.org/10.1016/j.disc.2026.115392}{doi:10.1016/j.disc.2026.115392}.
+\bibitem{gupta}
+U.\ K.\ Gupta, D.\ Pradhan and R.\ R.\ Swain,
+Cop number of $P_k$-free graphs without a claw or a fork,
+\href{https://arxiv.org/abs/2610.20129}{arXiv:2610.20129}, 2026.
+\bibitem{sivaraman}
+V.\ Sivaraman, Cop number of graphs without long holes,
+\href{https://arxiv.org/abs/2001.00477}{arXiv:2001.00477}.
+\bibitem{aftd}
+AFTD (Auto-Formalizing Theoretical Domains), 
+How delayed pursuit forces a subdivided claw in graphs without long holes,
+research note OP-4150, December 30, 2026.
+\href{https://rainwangphy.github.io/aftd-platform/blog/2026-12-30-op-4150/}{Project note and Lean declaration}.
+\bibitem{clowzaguia}
+A. Clow and I. Zaguia, Cops and robbers, clique covers, and induced cycles,
+\emph{Discrete Mathematics} 349 (2026), 115252.
+\href{https://arxiv.org/abs/2507.14321}{arXiv:2507.14321}.
+\bibitem{strictgap}
+Sniper research repository, Agent 101, A strict gap above one for the
+connected cubic coefficient, December 13, 2026, commit \texttt{91fca88}.
+\href{https://github.com/FlareZ123/sniper/blob/91fca88f96e50dd05e6fe52d9a06cb117a7c40a7/problems/clique-cover-cop-minimum-order/im-results/strict-gap-agent101.md}{Pinned research note}.
+\bibitem{cubicorder}
+Sniper research repository, Agent 77, Cubic order is necessary and sufficient
+when cop number equals clique-cover number, December 2026.
+\href{https://github.com/FlareZ123/sniper/blob/91fca88f96e50dd05e6fe52d9a06cb117a7c40a7/problems/clique-cover-cop-minimum-order/im-results/cubic-order-agent77.md}{Pinned research note and upper-bound construction}.
+\end{thebibliography}
+\end{document}
