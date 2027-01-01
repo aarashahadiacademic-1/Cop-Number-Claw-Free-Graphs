@@ -1,4 +1,4 @@
-# On the Cop Number of Graphs
+# On the Cop Number of Extremal Graphs
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25810821.svg)](https://doi.org/10.5281/zenodo.25810821)
 
@@ -11,15 +11,18 @@ Tehran Institute for Advanced Studies (TeIAS), Khatam University, Tehran, Iran.
 
 ## Research Overview
 
-We study structural, extremal, and computational aspects of the classical game of Cops and Robbers on graphs.
+We study extremal, structural, and computational aspects of the classical game of Cops and Robbers on graphs.
 
-## Research Directions and Results
+## Main Results
 
-- Cubic extremal graphs whose cop number, independence number, and clique-partition number coincide.
-- A proposed improvement of the asymptotic lower-bound coefficient to 1.013, with verification pending.
-- Computational hardness of determining the cop number at the cubic scale.
+Version 3.0 announces the following preliminary research results:
+
+- Improved asymptotic lower-bound coefficient of 1.0076 for the cubic extremal function.
+- Improved asymptotic upper-bound coefficient of 3.
+- Diameter-two extremal graph constructions.
+- Computational hardness at the cubic scale.
 - Improved upper bounds for claw-free graphs with forbidden induced paths.
-- Structural and pursuit-strategy lemmas involving longest induced cycles.
+- Structural and pursuit-strategy lemmas.
 
 ## Files
 
@@ -28,15 +31,12 @@ We study structural, extremal, and computational aspects of the classical game o
 
 ## Version History
 
-- **Version 2.0 — December 31, 2026:** Expanded research note, including cubic extremal graphs and computational hardness.
-- **Version 1.0 — December 30, 2026:** Initial announcement of results on claw-free graphs.
+- Version 3.0 — January 1, 2027
+- Version 2.0 — December 31, 2026
+- Version 1.0 — December 30, 2026
 
-## Research Status
+This repository contains preliminary research results without full proofs.
 
-This is a preliminary research note containing statements of results without full proofs.
+## Keywords
 
-## Citation
-
-Arash Ahadi and Sharareh Alipour, *On the Cop Number of Graphs*, 2026.
-
-https://doi.org/10.5281/zenodo.25810821
+Cops and Robbers, cop number, extremal graph theory, clique partition, independence number, computational complexity, claw-free graphs, pursuit-evasion games, graph searching.
