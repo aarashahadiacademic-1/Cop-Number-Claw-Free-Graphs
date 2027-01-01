@@ -1,8 +1,8 @@
 {
-  "title": "On the Cop Number of Graphs",
+  "title": "On the Cop Number of Extremal Graphs",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "An expanded preliminary research note on structural, extremal, and computational aspects of Cops and Robbers on graphs. This version includes cubic extremal graphs, a proposed improvement of the asymptotic lower-bound coefficient to 1.013 with verification pending, computational hardness at the cubic scale, improved upper bounds for claw-free graphs, and structural pursuit lemmas. Results are presented without full proofs.",
+  "description": "An expanded preliminary research note on extremal, structural, and computational aspects of Cops and Robbers on graphs. Version 3.0 announces improved asymptotic lower and upper coefficients of 1.0076 and 3, respectively, for the cubic extremal function, diameter-two constructions, computational hardness at the cubic scale, and improved bounds for claw-free graphs with forbidden induced paths. Results are presented without full proofs.",
   "creators": [
     {
       "name": "Ahadi, Arash",
@@ -20,14 +20,13 @@
     "Extremal graph theory",
     "Cubic extremal graphs",
     "Clique partition",
-    "Clique cover",
     "Independence number",
+    "Diameter-two graphs",
+    "Claw-free graphs",
+    "Forbidden induced paths",
     "Computational complexity",
     "NP-hardness",
     "coNP-hardness",
-    "Claw-free graphs",
-    "Forbidden induced paths",
-    "Forbidden induced subgraphs",
     "Pursuit-evasion games",
     "Graph searching",
     "Graph theory",
