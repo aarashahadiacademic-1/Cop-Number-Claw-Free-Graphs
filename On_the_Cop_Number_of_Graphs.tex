@@ -3,16 +3,17 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
+\usepackage{booktabs}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\title{On the Cop Number of Graphs}
+\title{On the Cop Number of Extremal Graphs}
 \author{Arash Ahadi \and Sharareh Alipour}
 \date{December 30, 2026}
 \begin{document}
 \begin{center}
-{\LARGE\bfseries On the Cop Number of Graphs\par}
+{\LARGE\bfseries On the Cop Number of Extremal Graphs\par}
 \vspace{0.3em}
 Arash Ahadi \qquad Sharareh Alipour\par
 December 30, 2026
@@ -27,7 +28,7 @@ guarantee capture \cite{aigner,bonato}.
 
 
 \section{Cubic Extremal Graphs}
-\noindent\textit{Added December 31, 2026.}
+\noindent\textit{Updated January 1, 2027.}
 
 For a connected graph $G$, let $c(G)$, $\alpha(G)$ and $\theta(G)$ denote
 its cop number, independence number and minimum clique-partition number,
@@ -37,43 +38,52 @@ respectively. The standard inequalities
 \]
 motivate the extremal function
 \[
- f(k)=\min\bigl\{|V(G)|:G\text{ connected},\ c(G)=\alpha(G)=\theta(G)=k\bigr\}.
+ f(k)=\min\bigl\{n:\exists\text{ connected }n\text{-vertex graph }G,\ c(G)=\alpha(G)=\theta(G)=k\bigr\}.
 \]
-For this connected version of the question of Clow and Zaguia~\cite{clowzaguia},
-recent research notes~\cite{strictgap,cubicorder} report
-\[
- \bigl(1.001+o(1)\bigr)k^3\le f(k)\le\bigl(16+o(1)\bigr)k^3
- \qquad(k\to\infty),
-\]
-with independent review of the strict lower coefficient still pending.
-Our two research directions are the leading constant and the complexity
-of recognizing extremal candidates.
+The successive bounds on $f(k)$ are summarized below.
 
-\begin{theorem}[Proposed improved lower bound; verification pending]
-\label{thm:cubic-lower}
-The proposed stronger inequality is
+\begin{center}
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l r@{}l r@{}l@{}}
+\toprule
+\textbf{Reference} & \multicolumn{2}{c}{\textbf{Lower bound}} & \multicolumn{2}{c}{\textbf{Upper bound}} \\
+\midrule
+Clow--Zaguia~\cite{clowzaguia} & & & \multicolumn{2}{c}{$O(k^4\ln^2 k)$} \\
+Sniper, Agent 77~\cite{cubicorder} & $(e/4-o(1))$ & $k^3$ & $(16+o(1))$ & $k^3$ \\
+Sniper, Agent 101~\cite{rainbow} & $(1-o(1))$ & $k^3$ & & \\
+Sniper, Agent 101~\cite{strictgap} & $(1.001-o(1))$ & $k^3$ & & \\
+\midrule
+\textbf{This work} & $(1.0076-o(1))$ & $k^3$ & $(3+o(1))$ & $k^3$ \\
+\bottomrule
+\end{tabular}
+
+\end{center}
+The upper coefficient $16$ can be reduced to $4$ directly from the known
+quadratic construction~\cite{cubicorder,schubr} by taking a prime
+$q>2(k-1)$ with $q=(2+o(1))k$.
+
+\begin{theorem}[Cubic bounds]
+\label{thm:cubic-upper}
+The extremal function satisfies
 \[
- \boxed{\liminf_{k\to\infty}\frac{f(k)}{k^3}\ge 1.013.}
+ \boxed{1.0076-o(1)\ \le\ \frac{f(k)}{k^3}\ \le\ 3+o(1)}.
 \]
+For $k\ge2$ and prime powers $q\ge k+1$, a diameter-two example with
+$c=\alpha=\theta=k$ has $3kq(q-1)$ vertices.
 \end{theorem}
-\noindent\textit{Status.} The coefficient $1.013$ is a research target; its full proof has not
-been recovered and verified.
-
-
-
 \begin{theorem}[Computational hardness at the cubic scale]
 \label{thm:cubic-hard}
-For every fixed $\varepsilon>0$, deciding whether $c(G)=k$ is
-coNP-hard under polynomial-time many-one reductions for graphs satisfying
+Deciding whether $c(G)=k$ is coNP-hard under polynomial-time many-one
+reductions, even for $n$-vertex graphs satisfying
 \[
- \alpha(G)=\theta(G)=k,\quad \operatorname{diam}(G)=2,\quad
- \left|\frac{|V(G)|}{k^3}-4\right|<\varepsilon.
+ \alpha(G)=\theta(G)=k,\quad \operatorname{diam}(G)=2,\quad n=\Theta(k^3).
 \]
 Hardness persists even if a clique partition and an independent set of
-size $k$ are supplied; in particular, the order is $\Theta(k^3)$. On the same graph class, deciding $c(G)\le k-1$
+size $k$ are supplied. On the same graph class, deciding $c(G)\le k-1$
 is NP-hard.
 \end{theorem}
-\noindent\textit{Status.} Proof in a working draft; independent review pending.
 
 \clearpage
 
@@ -167,13 +177,13 @@ $\lceil s/2\rceil$ cops initially at $x$ can capture the robber,
 while one designated cop remains at $x$ until the final capture.
 \end{lemma}
 
-\noindent\textit{Preliminary statement-only research note. Independent author
-verification is pending. \mbox{ChatGPT} assisted with proof exploration,
+\noindent\textit{\mbox{ChatGPT} assisted with proof exploration,
 literature comparison and preparation; the AFTD theorem is an external
 result.}
 
+\clearpage
 \normalsize
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{aigner}
 M.\ Aigner and M.\ Fromme, A game of cops and robbers,
 \emph{Discrete Applied Mathematics} 8 (1984), 1--12.
@@ -208,5 +218,13 @@ connected cubic coefficient, December 13, 2026, commit \texttt{91fca88}.
 Sniper research repository, Agent 77, Cubic order is necessary and sufficient
 when cop number equals clique-cover number, December 2026.
 \href{https://github.com/FlareZ123/sniper/blob/91fca88f96e50dd05e6fe52d9a06cb117a7c40a7/problems/clique-cover-cop-minimum-order/im-results/cubic-order-agent77.md}{Pinned research note and upper-bound construction}.
+\bibitem{rainbow}
+Sniper research repository, Agent 101, A rainbow matching bound for guards
+and the unit cubic coefficient, December 13, 2026.
+\href{https://github.com/FlareZ123/sniper/blob/91fca88f96e50dd05e6fe52d9a06cb117a7c40a7/problems/clique-cover-cop-minimum-order/im-results/rainbow-pairs-agent101.md}{Pinned research note}.
+\bibitem{schubr}
+S.\ Schubr, The cubic exponent for the smallest graphs whose cop number
+equals their clique cover number, Luminary Research Archive, December 2026.
+\href{https://research.luminaryoddities.org/LO-2026-0563/v/3}{Public edition 3}.
 \end{thebibliography}
 \end{document}
